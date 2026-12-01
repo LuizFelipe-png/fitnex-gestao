@@ -24,14 +24,11 @@ function ConteudoNovaTurma() {
       .finally(() => setCarregando(false));
   }, []);
 
+  // O erro de validação sobe até o FormTurma, que mostra a mensagem
+  // e libera o botão de novo.
   async function handleCriar(dados) {
-    setErro("");
-    try {
-      const nova = await criarTurma(dados);
-      router.push(`/turmas/${nova.id}`);
-    } catch (e) {
-      setErro(e.message);
-    }
+    const nova = await criarTurma(dados);
+    router.push(`/turmas/${nova.id}`);
   }
 
   if (carregando) return <Carregando />;
@@ -43,7 +40,6 @@ function ConteudoNovaTurma() {
       <FormTurma
         modalidades={modalidades}
         valoresIniciais={{ modalidade_id: modalidadeIdUrl }}
-        textoBotao="Cadastrar turma"
         aoSalvar={handleCriar}
       />
     </main>

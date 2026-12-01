@@ -8,12 +8,17 @@ import styles from "./formturma.module.css";
 export default function FormTurma({
   modalidades = [],
   turmaInicial = null,
+  valoresIniciais = {},
+  textoBotao,
   aoSalvar,
   linkCancelar = "/",
 }) {
   const [nome, setNome] = useState(turmaInicial?.nome || "");
   const [modalidadeId, setModalidadeId] = useState(
-    turmaInicial?.modalidade_id || modalidades[0]?.id || ""
+    turmaInicial?.modalidade_id ||
+      Number(valoresIniciais.modalidade_id) ||
+      modalidades[0]?.id ||
+      ""
   );
   const [professor, setProfessor] = useState(turmaInicial?.professor || "");
   const [diasSemana, setDiasSemana] = useState(turmaInicial?.dias_semana || "");
@@ -42,6 +47,7 @@ export default function FormTurma({
       });
     } catch (e) {
       setErro(e.message);
+    } finally {
       setEnviando(false);
     }
   }
@@ -164,9 +170,8 @@ export default function FormTurma({
         <button type="submit" disabled={enviando} className={styles.btnSalvar}>
           {enviando
             ? "Salvando..."
-            : turmaInicial
-              ? "Salvar alterações"
-              : "Cadastrar turma"}
+            : textoBotao ||
+              (turmaInicial ? "Salvar alterações" : "Cadastrar turma")}
         </button>
       </div>
     </form>

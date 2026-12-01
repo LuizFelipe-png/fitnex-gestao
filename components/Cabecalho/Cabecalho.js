@@ -1,27 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { sair, useSessao } from "@/lib/sessao";
 import styles from "./cabecalho.module.css";
 
+const EVENTO_TEMA = "tema-mudou";
+
+function assinarTema(avisar) {
+  window.addEventListener(EVENTO_TEMA, avisar);
+  window.addEventListener("storage", avisar);
+  return () => {
+    window.removeEventListener(EVENTO_TEMA, avisar);
+    window.removeEventListener("storage", avisar);
+  };
+}
+
 export default function Cabecalho() {
   const router = useRouter();
-  const [tema, setTema] = useState("escuro");
   const { usuario } = useSessao();
+  const tema = useSyncExternalStore(
+    assinarTema,
+    () => localStorage.getItem("fitnex_tema") || "escuro",
+    () => "escuro"
+  );
 
   useEffect(() => {
-    const temaSalvo = localStorage.getItem("fitnex_tema") || "escuro";
-    setTema(temaSalvo);
-    document.documentElement.setAttribute("data-tema", temaSalvo);
-  }, []);
+    document.documentElement.setAttribute("data-tema", tema);
+  }, [tema]);
 
   function alternarTema() {
     const proximo = tema === "escuro" ? "claro" : "escuro";
-    setTema(proximo);
     localStorage.setItem("fitnex_tema", proximo);
-    document.documentElement.setAttribute("data-tema", proximo);
+    window.dispatchEvent(new Event(EVENTO_TEMA));
   }
 
   function handleLogout() {
