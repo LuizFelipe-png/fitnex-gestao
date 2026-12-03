@@ -286,3 +286,61 @@
     display: flex;
   }
 }
+.campoSenha {
+  position: relative;
+  width: 100%;
+}
+
+.form-container .campoSenha input {
+  padding-right: 44px;
+}
+
+.btnOlho {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btnOlho:hover,
+.btnOlho:focus-visible {
+  color: var(--texto-principal);
+}
+
+/* Animação de troca no mobile */
+@keyframes entrarMobile {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .form-container form,
+  .overlay-panel {
+    animation: entrarMobile 0.45s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-container form,
+  .overlay-panel {
+    animation: none;
+  }
+}

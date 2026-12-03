@@ -67,26 +67,21 @@ export default function Cabecalho() {
             {tema === "escuro" ? "☀️" : "🌙"}
           </button>
 
-          {usuario ? (
-            <>
-              <Link href="/turmas/novo" className={styles.btnNovo}>
-                + Nova Turma
-              </Link>
-              <div className={styles.usuarioBox}>
-                <span className={styles.avatar}>
-                  {usuario.nome?.charAt(0).toUpperCase()}
-                </span>
-                <span className={styles.nomeUsuario}>{usuario.nome}</span>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className={styles.btnSair}
-                >
-                  Sair
-                </button>
-              </div>
-            </>
-          ) : (
+                {usuario ? (
+        <div className={styles.usuarioBox}>
+          <span className={styles.avatar}>
+            {usuario.nome?.charAt(0).toUpperCase()}
+          </span>
+          <span className={styles.nomeUsuario}>{usuario.nome}</span>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className={styles.btnSair}
+          >
+            Sair
+          </button>
+        </div>
+      ) : (
             <Link href="/login" className={styles.btnEntrar}>
               Entrar
             </Link>
