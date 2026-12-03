@@ -51,6 +51,11 @@ export default function DetalheTurma() {
     );
   }
 
+  const nomeModalidade =
+    typeof turma.modalidade === "object"
+      ? turma.modalidade?.nome
+      : turma.modalidade;
+
   return (
     <main className={styles.container}>
       <Link href="/" className={styles.btnVoltar}>
@@ -62,8 +67,8 @@ export default function DetalheTurma() {
       <section className={styles.card}>
         <div className={styles.topo}>
           <div>
-            {turma.modalidade && (
-              <span className={styles.modalidadeTag}>{turma.modalidade}</span>
+            {nomeModalidade && (
+              <span className={styles.modalidadeTag}>{nomeModalidade}</span>
             )}
             <h1 className={styles.titulo}>{turma.nome}</h1>
           </div>
