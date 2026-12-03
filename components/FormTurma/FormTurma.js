@@ -100,8 +100,8 @@ export default function FormTurma({
             className={styles.select}
           >
             <option value="iniciante">Iniciante</option>
-            <option value="intermediário">Intermediário</option>
-            <option value="avançado">Avançado</option>
+            <option value="intermediario">Intermediário</option>
+            <option value="avancado">Avançado</option>
           </select>
         </div>
       </div>
