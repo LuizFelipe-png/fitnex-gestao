@@ -11,6 +11,16 @@ A recepção da academia precisa organizar quais turmas existem, em quais dias e
 - **Área pública:** qualquer pessoa consulta as turmas e as modalidades.
 - **Área da recepção (com login):** cadastro, edição e exclusão de turmas e modalidades.
 
+  ## Links
+
+| Projeto | Link |
+|---|---|
+| Front-end (Vercel) | https://fitnex-gestao.vercel.app/ |
+| API (Render) | https://aula3-api-projeto-final.onrender.com |
+| Repositório do back-end | https://github.com/LuizFelipe-png/aula3-api-projeto-final/tree/main |
+
+> A API está no plano gratuito do Render: se ficar um tempo sem uso, a primeira requisição pode demorar cerca de 1 minuto para responder.
+
 ## Funcionalidades
 
 - **Autenticação:** cadastro de conta, login e logout. A sessão continua depois de atualizar a página (F5).
