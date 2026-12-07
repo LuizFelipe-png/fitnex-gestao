@@ -2,7 +2,7 @@
 
 Interface web do sistema **FitNex Gestão**, um sistema de gerenciamento de turmas e modalidades de uma academia. Este repositório contém **somente o front-end**; os dados vêm da API REST do projeto [`aula3-api-projeto-final`](https://github.com/LuizFelipe-png/aula3-api-projeto-final) (Node.js + Express + Prisma + PostgreSQL).
 
-Projeto final do Curso Técnico em Desenvolvimento de Sistemas (SENAI).
+Projeto final do Curso Técnico em Desenvolvendo Web Front-End (SENAI).
 
 ## Sobre o projeto
 
